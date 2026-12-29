@@ -4,156 +4,222 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kelupis Limbang Deon Nie | Kelupis Asli Limbang</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#FFF6E8;--leaf:#2E4B2F;--brown:#7A4A21;--gold:#C49A45}
+:root{--ink:#1E2B1F;--leaf:#4C760F;--sage:#A4C1AB;--brown:#7A4A21;--glow:150 196 80}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--cream);color:var(--brown);font:400 17px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--leaf);font-weight:600;line-height:1.05;letter-spacing:-.02em}
+body{background:linear-gradient(#FFF8EC,#F3EFE6);color:var(--ink);font:400 14px/1.7 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-weight:300;letter-spacing:-.05em;line-height:1}
+body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.07;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glass{background:rgba(255,255,255,.35);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border:1px solid rgba(255,255,255,.6);box-shadow:0 24px 60px -30px rgba(30,43,31,.3);border-radius:24px}
+nav{position:fixed;z-index:10;top:14px;left:50%;translate:-50% 0;display:flex;gap:18px;align-items:center;padding:8px 22px;border-radius:99px;white-space:nowrap}
+nav a{color:inherit;text-decoration:none;padding:4px 0}
 #story{height:600vh;position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.media{position:absolute;left:50%;top:55%;width:min(80vw,600px,110vh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
-.media video,.fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
- -webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;
- mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
-.fallback{inset:20% 8%;width:84%;height:60%;border-radius:100% 8% 100% 8%;background:linear-gradient(160deg,#6f9b4a,var(--leaf));-webkit-mask:none;mask:none}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#FFF8EC,#F3EFE6)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 180px rgba(122,74,33,.1)}
+.halo{position:absolute;left:50%;top:54%;width:110vmax;height:110vmax;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgb(var(--glow)/.42),rgb(var(--glow)/.14) 45%,transparent 72%)}
+.word{position:absolute;top:54%;left:50%;font-size:34vw;font-weight:200;letter-spacing:-.07em;line-height:1;white-space:nowrap;opacity:.07;translate:-50% -50%}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.media{position:absolute;left:50%;top:55%;width:min(72vw,760px,105vh);aspect-ratio:16/9;translate:-50% -50%;mix-blend-mode:darken}
+.float,.media video,.fallback{position:absolute;inset:0;width:100%;height:100%}
+.media video,.fallback{object-fit:contain;-webkit-mask:radial-gradient(closest-side,#000 68%,transparent);mask:radial-gradient(closest-side,#000 68%,transparent)}
+.fallback{inset:20% 12%;width:76%;height:60%;border-radius:100% 8%;background:linear-gradient(160deg,#7d9f45,var(--leaf));-webkit-mask:none;mask:none}
 video{opacity:0;transition:opacity .6s}.ready video{opacity:1}.ready .fallback{display:none}
-.steam{position:absolute;bottom:62%;width:14%;height:55%;border-radius:50%;background:#fff;filter:blur(22px);opacity:0;animation:rise 3.6s ease-in-out infinite}
-@keyframes rise{0%{transform:translateY(30%) scale(.6)}50%{translate:12px 0}100%{transform:translateY(-55%) scale(1.3);opacity:0}}
-.hero{position:absolute;inset:0;text-align:center;padding:7vh 16px 6vh;display:flex;flex-direction:column;align-items:center;animation:in 1.2s ease both}
-.hero h1{font-size:clamp(2.6rem,min(8vw,11vh),6.5rem)}
-.hero .by{font:400 clamp(1.3rem,3vw,2rem) Fraunces,serif;color:var(--brown)}
-.hero .tag{margin-top:auto;font-weight:500;color:var(--leaf)}
-.hero small{color:var(--brown);opacity:.7}
-@keyframes in{from{opacity:0;translate:0 18px}}
-.cap{position:absolute;top:50%;width:calc(50vw - min(300px,40vw) - 72px);opacity:0;will-change:transform,opacity}
-.cap.l{left:40px}.cap.r{right:56px}
-.cap h2{font-size:clamp(2rem,3.8vw,3.8rem);margin-bottom:18px}
-.cap h2::after{content:"";display:block;width:48px;height:2px;background:var(--gold);margin-top:18px}
-.rail{position:absolute;right:14px;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center}
-.rail button{width:24px;height:38px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-.rail button::before{content:"";width:6px;height:6px;border-radius:9px;background:var(--gold);opacity:.4;transition:.3s}
-.rail button.on::before{height:26px;opacity:1;background:var(--leaf)}
-@media(max-width:1099px),(max-aspect-ratio:1/1){
- .media{width:min(100vw,700px);top:45%}
- .cap,.cap.l,.cap.r{left:24px;right:40px;width:auto;top:auto;bottom:5vh;text-align:center}
- .cap h2{font-size:clamp(1.8rem,8vw,3rem);margin-bottom:10px}.cap h2::after{margin:12px auto 0}
+.shadow{position:absolute;left:50%;top:76%;width:min(36vw,380px);height:34px;translate:-50% 0;border-radius:50%;background:rgba(30,43,31,.28);filter:blur(20px)}
+.corner{position:absolute;top:24px;z-index:2;line-height:1.4}.tl{left:28px}.tr{right:28px}
+.hero{position:absolute;inset:0;pointer-events:none}
+.hero h1{position:absolute;left:3vw;top:11vh;font-size:min(16vw,26vh);font-weight:200;letter-spacing:-.075em}
+.hero h1+p{position:absolute;left:4vw;top:calc(11vh + min(16.5vw,27vh));font-size:15px}
+.desc{position:absolute;right:28px;bottom:32px;width:270px;padding:22px}
+.stats{position:absolute;left:28px;bottom:32px;list-style:none;color:var(--brown)}
+.cue{position:absolute;bottom:14px;left:50%;translate:-50% 0;white-space:nowrap}
+.cap{position:absolute;bottom:9vh;width:clamp(240px,25vw,340px);padding:28px;opacity:0;visibility:hidden}
+.cap.l{left:32px}.cap.r{right:44px;text-align:right;bottom:30vh}
+.cap h2{font-size:clamp(2rem,3.4vw,3.2rem);margin-bottom:14px}
+.cap h2,.cap p{will-change:transform,opacity,filter}
+.rail{position:absolute;right:10px;top:50%;translate:0 -50%;z-index:2;display:grid}
+.rail button{width:24px;height:30px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.rail button::before{content:"";width:5px;height:5px;border-radius:9px;background:var(--sage);transition:.4s}
+.rail button.on::before{height:22px;background:var(--leaf)}
+section.after{position:relative;max-width:1100px;margin:0 auto;padding:16vh 24px}
+.after::before{content:"";position:absolute;inset:10% 0;z-index:-1;background:radial-gradient(circle at 25% 40%,rgba(164,193,171,.6),transparent 45%),radial-gradient(circle at 80% 70%,rgba(196,154,69,.25),transparent 40%)}
+.after h2{font-size:clamp(3.5rem,11vw,9rem);font-weight:200;margin-bottom:48px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{position:relative;overflow:hidden;padding:32px 28px;transition:opacity .9s,translate .9s cubic-bezier(.2,.7,.2,1),transform .5s}
+.card h3{font-size:1.6rem;min-height:3.2em;letter-spacing:-.03em;line-height:1.15}
+.price{font-size:3.4rem;font-weight:200;letter-spacing:-.05em}
+.card::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transition:left .8s}
+.card:hover{transform:translateY(-8px)}.card:hover::after{left:130%}
+.wait{opacity:0;translate:0 30px}
+.note{margin-top:32px;color:var(--brown)}
+.order{padding:36px 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.btns a{background:var(--ink);color:#FFF8EC;text-decoration:none;font-weight:600;padding:16px 28px;border-radius:99px;transition:background .3s}
+.btns a:hover{background:var(--leaf)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--leaf)}
+address{font-style:normal}
+@media(max-width:899px),(max-aspect-ratio:1/1){
+ .corner{top:68px;font-size:12px}.tl{left:16px}.tr{right:16px}
+ .media{width:min(108vw,700px);top:43%}.halo,.word{top:43%}.shadow{top:55%;width:60vw}
+ .hero h1{left:0;right:0;text-align:center;top:15vh;font-size:27vw}
+ .hero h1+p{left:0;right:0;text-align:center;top:calc(15vh + 28vw)}
+ .desc{left:16px;right:16px;width:auto;bottom:44px;padding:16px}.stats{display:none}
+ .cap,.cap.l,.cap.r{left:16px;right:34px;width:auto;bottom:4vh;padding:20px;text-align:left}
  .rail{right:4px}
 }
 @media(orientation:landscape) and (max-height:560px){
- .media{width:56vw;left:32%;top:50%}.cap,.cap.l,.cap.r{left:62%;right:40px;top:28%;bottom:auto}
- .hero h1{font-size:2.2rem}.hero{padding:12px}
+ .media{width:54vw;left:35%;top:55%}.shadow{left:35%;top:80%}
+ .cap,.cap.l,.cap.r{left:auto;right:36px;width:34vw;bottom:8vh;padding:18px}
+ .stats,.desc{display:none}.hero h1{top:14vh;font-size:24vh}.hero h1+p{top:40vh}
 }
-section.after{max-width:1040px;margin:0 auto;padding:16vh 24px;text-align:center}
-.after h2{font-size:clamp(2.4rem,6vw,4.5rem);margin-bottom:56px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.card{background:#fffdf7;border-top:3px solid var(--gold);border-radius:4px 4px 28px 28px;padding:44px 24px;box-shadow:0 24px 48px -32px rgba(122,74,33,.45)}
-.card h3{font-size:1.7rem;min-height:2.2em}
-.price{font:600 3rem Fraunces,serif}
-.note{margin-top:40px}
-.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.btns a{background:var(--leaf);color:var(--cream);text-decoration:none;font-weight:600;padding:18px 32px;border-radius:99px;transition:background .3s,translate .3s}
-.btns a:hover{background:var(--brown);translate:0 -2px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--gold)}
-address{font-style:normal;margin-top:48px}
 </style>
 </head>
 <body>
+<nav class="glass" aria-label="Main"><a href="#story">EST. 2018</a><a href="#menu">Menu</a><a href="#order">Order</a></nav>
 <main id="story">
  <div class="stage">
+  <div class="halo"></div>
+  <div class="word" aria-hidden="true">DAUN</div>
+  <div class="shadow"></div>
   <div class="media">
-   <div class="fallback"></div>
-   <!-- Replace kelupis.mp4 with your own video (same folder, same name) -->
-   <video id="v" src="kelupis.mp4" muted playsinline preload="auto" aria-label="Kelupis being filled, wrapped, steamed and opened"></video>
-   <i class="steam" style="left:30%"></i><i class="steam" style="left:45%;animation-delay:-1.2s"></i><i class="steam" style="left:58%;animation-delay:-2.4s"></i>
+   <div class="float">
+    <div class="fallback"></div>
+    <!-- Keep kelupis.mp4 in the same folder as this file -->
+    <video id="v" src="kelupis.mp4" muted playsinline preload="auto" aria-label="Kelupis being filled, wrapped, steamed and opened"></video>
+   </div>
   </div>
+  <canvas aria-hidden="true"></canvas>
+  <p class="corner tl">Kelupis Limbang<br>Deon Nie</p><p class="corner tr">Kuching, MY</p>
   <header class="hero">
-   <h1>KELUPIS LIMBANG</h1><p class="by">Deon Nie</p>
-   <p class="tag">Kelupis Asli Limbang</p><small>Scroll to unwrap</small>
+   <h1>kelupis</h1><p>Kelupis Asli Limbang — Deon Nie</p>
+   <ul class="stats"><li>10 pcs / pack</li><li>Frozen available</li><li>Matang Jaya, Kuching</li></ul>
+   <p class="desc glass">Pulut lembut, sambal di tengah, dibalut daun ngirik.</p>
+   <p class="cue">Scroll to explore ↓</p>
   </header>
-  <article class="cap l"><h2>Pulut Golong</h2><p>Warm glutinous rice, cooked with coconut milk, soft and sticky in every bite.</p></article>
-  <article class="cap r"><h2>Sambal Di Tengah</h2><p>Sambal Ikan Tahai or Sambal Udang Kering, rich, savoury, full of flavour.</p></article>
-  <article class="cap l"><h2>Dibalut Daun Ngirik</h2><p>Wrapped by hand in fresh daun ngirik, the traditional Limbang way.</p></article>
-  <article class="cap r"><h2>Dikukus Hingga Masak</h2><p>Steamed until the leaf turns brown and the aroma comes out.</p></article>
-  <article class="cap l"><h2>Rugi Mun Sik Cuba</h2><p>Jom cuba encerik rasa kelupis Limbang, owner pun orang Limbang.</p></article>
-  <nav class="rail" aria-label="Story progress"></nav>
+  <article class="cap glass l"><h2>Pulut Golong</h2><p>Warm glutinous rice, cooked with coconut milk, soft and sticky in every bite.</p></article>
+  <article class="cap glass r"><h2>Sambal Di Tengah</h2><p>Sambal Ikan Tahai or Sambal Udang Kering, rich, savoury, full of flavour.</p></article>
+  <article class="cap glass l"><h2>Dibalut Daun Ngirik</h2><p>Wrapped by hand in fresh daun ngirik, the traditional Limbang way.</p></article>
+  <article class="cap glass r"><h2>Dikukus Hingga Masak</h2><p>Steamed until the leaf turns brown and the aroma comes out.</p></article>
+  <article class="cap glass l"><h2>Rugi Mun Sik Cuba</h2><p>Jom cuba encerik rasa kelupis Limbang, owner pun orang Limbang.</p></article>
+  <div class="rail" aria-label="Story progress"></div>
  </div>
 </main>
 <section class="after" id="menu">
- <h2>Menu</h2>
+ <h2>menu</h2>
  <div class="cards">
-  <div class="card"><h3>Kelupis Kosong</h3><p class="price">RM13</p><p>10 pcs</p></div>
-  <div class="card"><h3>Kelupis Sambal Ikan Tahai</h3><p class="price">RM15</p><p>10 pcs</p></div>
-  <div class="card"><h3>Kelupis Sambal Udang Kering</h3><p class="price">RM15</p><p>10 pcs</p></div>
+  <div class="card glass"><h3>Kelupis Kosong</h3><p class="price">RM13</p><p>10 pcs</p></div>
+  <div class="card glass"><h3>Kelupis Sambal Ikan Tahai</h3><p class="price">RM15</p><p>10 pcs</p></div>
+  <div class="card glass"><h3>Kelupis Sambal Udang Kering</h3><p class="price">RM15</p><p>10 pcs</p></div>
  </div>
  <p class="note">Available frozen / sejuk beku. Tempahan Hari Raya dibuka.</p>
 </section>
 <section class="after" id="order">
- <h2>Order</h2>
- <div class="btns">
-  <a href="https://wa.me/601125162477" target="_blank" rel="noopener">WhatsApp Deon: 011-2516 2477</a>
-  <a href="https://wa.me/601163372477" target="_blank" rel="noopener">WhatsApp Azmi: 011-6337 2477</a>
+ <h2>order</h2>
+ <div class="order glass">
+  <div class="btns">
+   <a href="https://wa.me/601125162477" target="_blank" rel="noopener">WhatsApp Deon: 011-2516 2477</a>
+   <a href="https://wa.me/601163372477" target="_blank" rel="noopener">WhatsApp Azmi: 011-6337 2477</a>
+  </div>
+  <address>5462, Lorong 6, Taman Matang Jaya, Kuching, 93050<br>Facebook: Kelupis Limbang Deon Nie</address>
  </div>
- <address>5462, Lorong 6, Taman Matang Jaya, Kuching, 93050<br>Facebook: Kelupis Limbang Deon Nie</address>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
-const story=document.getElementById('story'),v=document.getElementById('v'),media=v.parentNode,
- hero=document.querySelector('.hero'),caps=[...document.querySelectorAll('.cap')],
- steam=[...document.querySelectorAll('.steam')],rail=document.querySelector('.rail');
-/* [scroll progress, fraction of video]. Fractions keep working with a video of another length */
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const story=$('#story'),stage=$('.stage'),v=$('#v'),media=$('.media'),float=$('.float'),shadow=$('.shadow'),
+ halo=$('.halo'),word=$('.word'),hero=$('.hero'),caps=all('.cap'),rail=$('.rail'),cv=$('canvas'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MAP=[[0,0],[.15,.07],[.28,.16],[.30,.19],[.43,.30],[.45,.35],[.58,.54],[.60,.55],[.73,.71],[.75,.73],[.88,.91],[1,.995]];
+const WORDS=['DAUN','PULUT','SAMBAL','BALUT','KUKUS','MAKAN'];
+/* light colour by progress: fresh leaf, golden steam, warm cream */
+const LIGHT=[[0,[150,196,80]],[.4,[164,193,171]],[.67,[205,150,70]],[1,[240,205,145]]];
 const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x);
-let target=0,current=0,lenis;
+let target=0,current=0,progress=0,lastMove=0,amp=0,phase=0,last=0,steam=0,lenis;
+
 function render(p){
+ if(Math.abs(p-progress)>.0002)lastMove=performance.now();
+ progress=p;
  let i=1;while(i<MAP.length-1&&p>MAP[i][0])i++;
  const [a,x]=MAP[i-1],[b,y]=MAP[i];
  target=x+(y-x)*clamp((p-a)/(b-a));
- const h=1-ease(clamp((p-.09)/.06));
- hero.style.opacity=h;hero.style.translate=`0 ${(h-1)*40}px`;
+ const h=1-ease(clamp((p-.08)/.07));
+ hero.style.opacity=h;hero.style.visibility=h?'visible':'hidden';hero.style.translate=`0 ${(h-1)*40}px`;
  caps.forEach((c,n)=>{
-  const s=.15*(n+1),o=ease(clamp((p-s)/.04))*(n<4?1-ease(clamp((p-s-.115)/.035)):1-ease(clamp((p-.95)/.04)));
-  c.style.opacity=o;
-  c.style.transform=`translate(${(1-o)*(c.classList.contains('l')?-60:60)}px,${innerWidth>1099?'-50%':'0'})`;
+  const s=.15*(n+1),out=n<4?clamp((p-s-.11)/.035):0;
+  const show=ease(clamp((p-s+.01)/.05))*(1-ease(out));
+  c.style.opacity=show;c.style.visibility=show>.005?'visible':'hidden';
+  c.style.translate=`${(1-show)*(c.classList.contains('l')?-70:70)}px 0`;
+  [...c.children].forEach((line,k)=>{
+   const o=ease(clamp((p-s-k*.012)/.045))*(1-ease(out));
+   line.style.opacity=o;line.style.transform=`translateY(${(1-o)*30}px)`;line.style.filter=`blur(${(1-o)*8}px)`;
+  });
  });
- const s=ease(clamp((p-.61)/.05))*(1-ease(clamp((p-.74)/.04)));
- steam.forEach(e=>e.style.visibility=s>.01?'visible':'hidden');
- steam.forEach(e=>e.style.filter=`blur(22px) opacity(${s})`);
- steam.forEach(e=>e.style.animationName=s>.01?'rise':'none');
- steam.forEach(e=>e.style.opacity=.55);
- const out=ease(clamp((p-.93)/.07));
- media.style.translate=`0 ${-out*5}vh`;media.style.scale=1+.05*ease(clamp((p-.75)/.2));
- const active=Math.min(5,Math.floor(p/.15));
- [...rail.children].forEach((d,n)=>d.classList.toggle('on',n===active));
+ const stageNo=Math.min(5,Math.floor((p+.01)/.15)),edge=(p+.01)%.15;
+ word.textContent=WORDS[stageNo];
+ word.style.opacity=.075*(p>.89?1:clamp(Math.min(stageNo?edge:1,.15-edge)/.025));
+ let j=1;while(j<LIGHT.length-1&&p>LIGHT[j][0])j++;
+ const [c0,from]=LIGHT[j-1],[c1,to]=LIGHT[j],m=clamp((p-c0)/(c1-c0));
+ stage.style.setProperty('--glow',from.map((q,k)=>Math.round(q+(to[k]-q)*m)).join(' '));
+ steam=ease(clamp((p-.6)/.06))*(1-ease(clamp((p-.76)/.05)));
+ media.style.scale=.9+.15*p;
+ [...rail.children].forEach((d,n)=>d.classList.toggle('on',n===stageNo));
 }
-['Daun','Pulut','Sambal','Balut','Kukus','Siap'].forEach((name,n)=>{
+WORDS.forEach((name,n)=>{
  const d=document.createElement('button');d.setAttribute('aria-label',name);d.title=name;
  d.onclick=()=>{const y=story.offsetTop+(n?n*.15+.07:0)*(story.offsetHeight-innerHeight);lenis?lenis.scrollTo(y,{duration:1.6}):scrollTo({top:y,behavior:'smooth'})};
  rail.appendChild(d);
 });
-/* video scrubbing: ease toward the target, never queue seeks */
-(function tick(){
+
+/* drifting leaf dust and steam */
+const dots=Array.from({length:34},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.5,s:.015+Math.random()*.025}));
+function size(){cv.width=cv.clientWidth;cv.height=cv.clientHeight}
+addEventListener('resize',size);size();
+
+function tick(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ /* idle motion eases out while scrolling and eases back after */
+ const idle=!still&&now-lastMove>250;
+ amp+=((idle?1:0)-amp)*(1-Math.exp(-dt*(idle?1.8:6)));
+ phase+=dt*Math.PI/2; /* 4 second cycle */
+ const s=Math.sin(phase)*amp;
+ float.style.transform=`translateY(${-8*s}px) scale(${1+.01*(s+amp)})`;
+ shadow.style.transform=`scale(${1-.1*s})`;shadow.style.opacity=1-.25*s;
+ halo.style.scale=1+.04*s;
+ word.style.transform=still?'':`translateX(${Math.sin(now/9000)*2-progress*4+2}vw)`;
+ cx.clearRect(0,0,cv.width,cv.height);
+ if(!still)dots.forEach((d,n)=>{
+  d.y-=d.s*dt*(1+steam);if(d.y<0){d.y=1;d.x=Math.random()}
+  const hot=steam>.01&&n%2,x=(hot?.35+d.x*.3:d.x)*cv.width+Math.sin(now/2000+n)*12;
+  cx.fillStyle=hot?`rgba(255,255,255,${.6*steam*Math.sin(d.y*Math.PI)})`:`rgba(76,118,15,${.22*Math.sin(d.y*Math.PI)})`;
+  cx.beginPath();cx.ellipse(x,d.y*cv.height,d.r*(hot?5:1.6),d.r*(hot?7:1),n,0,7);cx.fill();
+ });
  current+=(target-current)*.14;
  if(v.readyState>1&&!v.seeking){const t=current*v.duration;if(Math.abs(v.currentTime-t)>.02)v.currentTime=t}
  requestAnimationFrame(tick);
-})();
+}
+requestAnimationFrame(tick);
 const ready=()=>media.classList.add('ready');
 v.readyState>1?ready():v.addEventListener('loadeddata',ready);
-/* iOS needs one play/pause before it will paint seeked frames */
 addEventListener('touchstart',()=>v.play().then(()=>v.pause()).catch(()=>{}),{once:true,passive:true});
+
+/* menu and order cards reveal as they arrive */
+if('IntersectionObserver' in window&&!still){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target)}}),{threshold:.2});
+ all('.card,.order').forEach((c,n)=>{c.classList.add('wait');c.style.transitionDelay=`${n%3*.12}s,${n%3*.12}s,0s`;io.observe(c)});
+}
 
 if(window.gsap&&window.ScrollTrigger){
  gsap.registerPlugin(ScrollTrigger);
- if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);
+ if(window.Lenis&&!still){
+  lenis=new Lenis({lerp:.08,anchors:true});lenis.on('scroll',ScrollTrigger.update);
   gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
  }
  const state={p:0};
  gsap.to(state,{p:1,ease:'none',onUpdate:()=>render(state.p),
-  scrollTrigger:{trigger:story,start:'top top',end:'bottom bottom',scrub:.5}});
- addEventListener('resize',()=>render(state.p));
+  scrollTrigger:{trigger:story,start:'top top',end:'bottom bottom',scrub:still?true:1.2}});
 }else{
  addEventListener('scroll',()=>render(clamp(-story.getBoundingClientRect().top/(story.offsetHeight-innerHeight))),{passive:true});
 }
