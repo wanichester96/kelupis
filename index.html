@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelupis Limbang Deon Nie | Kelupis Asli Limbang</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF6E8;--leaf:#2E4B2F;--brown:#7A4A21;--gold:#C49A45}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--brown);font:400 17px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--leaf);font-weight:600;line-height:1.05;letter-spacing:-.02em}
+#story{height:600vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.media{position:absolute;left:50%;top:55%;width:min(80vw,600px,110vh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.media video,.fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+ -webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;
+ mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
+.fallback{inset:20% 8%;width:84%;height:60%;border-radius:100% 8% 100% 8%;background:linear-gradient(160deg,#6f9b4a,var(--leaf));-webkit-mask:none;mask:none}
+video{opacity:0;transition:opacity .6s}.ready video{opacity:1}.ready .fallback{display:none}
+.steam{position:absolute;bottom:62%;width:14%;height:55%;border-radius:50%;background:#fff;filter:blur(22px);opacity:0;animation:rise 3.6s ease-in-out infinite}
+@keyframes rise{0%{transform:translateY(30%) scale(.6)}50%{translate:12px 0}100%{transform:translateY(-55%) scale(1.3);opacity:0}}
+.hero{position:absolute;inset:0;text-align:center;padding:7vh 16px 6vh;display:flex;flex-direction:column;align-items:center;animation:in 1.2s ease both}
+.hero h1{font-size:clamp(2.6rem,min(8vw,11vh),6.5rem)}
+.hero .by{font:400 clamp(1.3rem,3vw,2rem) Fraunces,serif;color:var(--brown)}
+.hero .tag{margin-top:auto;font-weight:500;color:var(--leaf)}
+.hero small{color:var(--brown);opacity:.7}
+@keyframes in{from{opacity:0;translate:0 18px}}
+.cap{position:absolute;top:50%;width:calc(50vw - min(300px,40vw) - 72px);opacity:0;will-change:transform,opacity}
+.cap.l{left:40px}.cap.r{right:56px}
+.cap h2{font-size:clamp(2rem,3.8vw,3.8rem);margin-bottom:18px}
+.cap h2::after{content:"";display:block;width:48px;height:2px;background:var(--gold);margin-top:18px}
+.rail{position:absolute;right:14px;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center}
+.rail button{width:24px;height:38px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.rail button::before{content:"";width:6px;height:6px;border-radius:9px;background:var(--gold);opacity:.4;transition:.3s}
+.rail button.on::before{height:26px;opacity:1;background:var(--leaf)}
+@media(max-width:1099px),(max-aspect-ratio:1/1){
+ .media{width:min(100vw,700px);top:45%}
+ .cap,.cap.l,.cap.r{left:24px;right:40px;width:auto;top:auto;bottom:5vh;text-align:center}
+ .cap h2{font-size:clamp(1.8rem,8vw,3rem);margin-bottom:10px}.cap h2::after{margin:12px auto 0}
+ .rail{right:4px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ .media{width:56vw;left:32%;top:50%}.cap,.cap.l,.cap.r{left:62%;right:40px;top:28%;bottom:auto}
+ .hero h1{font-size:2.2rem}.hero{padding:12px}
+}
+section.after{max-width:1040px;margin:0 auto;padding:16vh 24px;text-align:center}
+.after h2{font-size:clamp(2.4rem,6vw,4.5rem);margin-bottom:56px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fffdf7;border-top:3px solid var(--gold);border-radius:4px 4px 28px 28px;padding:44px 24px;box-shadow:0 24px 48px -32px rgba(122,74,33,.45)}
+.card h3{font-size:1.7rem;min-height:2.2em}
+.price{font:600 3rem Fraunces,serif}
+.note{margin-top:40px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btns a{background:var(--leaf);color:var(--cream);text-decoration:none;font-weight:600;padding:18px 32px;border-radius:99px;transition:background .3s,translate .3s}
+.btns a:hover{background:var(--brown);translate:0 -2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold)}
+address{font-style:normal;margin-top:48px}
+</style>
+</head>
+<body>
+<main id="story">
+ <div class="stage">
+  <div class="media">
+   <div class="fallback"></div>
+   <!-- Replace kelupis.mp4 with your own video (same folder, same name) -->
+   <video id="v" src="kelupis.mp4" muted playsinline preload="auto" aria-label="Kelupis being filled, wrapped, steamed and opened"></video>
+   <i class="steam" style="left:30%"></i><i class="steam" style="left:45%;animation-delay:-1.2s"></i><i class="steam" style="left:58%;animation-delay:-2.4s"></i>
+  </div>
+  <header class="hero">
+   <h1>KELUPIS LIMBANG</h1><p class="by">Deon Nie</p>
+   <p class="tag">Kelupis Asli Limbang</p><small>Scroll to unwrap</small>
+  </header>
+  <article class="cap l"><h2>Pulut Golong</h2><p>Warm glutinous rice, cooked with coconut milk, soft and sticky in every bite.</p></article>
+  <article class="cap r"><h2>Sambal Di Tengah</h2><p>Sambal Ikan Tahai or Sambal Udang Kering, rich, savoury, full of flavour.</p></article>
+  <article class="cap l"><h2>Dibalut Daun Ngirik</h2><p>Wrapped by hand in fresh daun ngirik, the traditional Limbang way.</p></article>
+  <article class="cap r"><h2>Dikukus Hingga Masak</h2><p>Steamed until the leaf turns brown and the aroma comes out.</p></article>
+  <article class="cap l"><h2>Rugi Mun Sik Cuba</h2><p>Jom cuba encerik rasa kelupis Limbang, owner pun orang Limbang.</p></article>
+  <nav class="rail" aria-label="Story progress"></nav>
+ </div>
+</main>
+<section class="after" id="menu">
+ <h2>Menu</h2>
+ <div class="cards">
+  <div class="card"><h3>Kelupis Kosong</h3><p class="price">RM13</p><p>10 pcs</p></div>
+  <div class="card"><h3>Kelupis Sambal Ikan Tahai</h3><p class="price">RM15</p><p>10 pcs</p></div>
+  <div class="card"><h3>Kelupis Sambal Udang Kering</h3><p class="price">RM15</p><p>10 pcs</p></div>
+ </div>
+ <p class="note">Available frozen / sejuk beku. Tempahan Hari Raya dibuka.</p>
+</section>
+<section class="after" id="order">
+ <h2>Order</h2>
+ <div class="btns">
+  <a href="https://wa.me/601125162477" target="_blank" rel="noopener">WhatsApp Deon: 011-2516 2477</a>
+  <a href="https://wa.me/601163372477" target="_blank" rel="noopener">WhatsApp Azmi: 011-6337 2477</a>
+ </div>
+ <address>5462, Lorong 6, Taman Matang Jaya, Kuching, 93050<br>Facebook: Kelupis Limbang Deon Nie</address>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+const story=document.getElementById('story'),v=document.getElementById('v'),media=v.parentNode,
+ hero=document.querySelector('.hero'),caps=[...document.querySelectorAll('.cap')],
+ steam=[...document.querySelectorAll('.steam')],rail=document.querySelector('.rail');
+/* [scroll progress, fraction of video]. Fractions keep working with a video of another length */
+const MAP=[[0,0],[.15,.07],[.28,.16],[.30,.19],[.43,.30],[.45,.35],[.58,.54],[.60,.55],[.73,.71],[.75,.73],[.88,.91],[1,.995]];
+const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x);
+let target=0,current=0,lenis;
+function render(p){
+ let i=1;while(i<MAP.length-1&&p>MAP[i][0])i++;
+ const [a,x]=MAP[i-1],[b,y]=MAP[i];
+ target=x+(y-x)*clamp((p-a)/(b-a));
+ const h=1-ease(clamp((p-.09)/.06));
+ hero.style.opacity=h;hero.style.translate=`0 ${(h-1)*40}px`;
+ caps.forEach((c,n)=>{
+  const s=.15*(n+1),o=ease(clamp((p-s)/.04))*(n<4?1-ease(clamp((p-s-.115)/.035)):1-ease(clamp((p-.95)/.04)));
+  c.style.opacity=o;
+  c.style.transform=`translate(${(1-o)*(c.classList.contains('l')?-60:60)}px,${innerWidth>1099?'-50%':'0'})`;
+ });
+ const s=ease(clamp((p-.61)/.05))*(1-ease(clamp((p-.74)/.04)));
+ steam.forEach(e=>e.style.visibility=s>.01?'visible':'hidden');
+ steam.forEach(e=>e.style.filter=`blur(22px) opacity(${s})`);
+ steam.forEach(e=>e.style.animationName=s>.01?'rise':'none');
+ steam.forEach(e=>e.style.opacity=.55);
+ const out=ease(clamp((p-.93)/.07));
+ media.style.translate=`0 ${-out*5}vh`;media.style.scale=1+.05*ease(clamp((p-.75)/.2));
+ const active=Math.min(5,Math.floor(p/.15));
+ [...rail.children].forEach((d,n)=>d.classList.toggle('on',n===active));
+}
+['Daun','Pulut','Sambal','Balut','Kukus','Siap'].forEach((name,n)=>{
+ const d=document.createElement('button');d.setAttribute('aria-label',name);d.title=name;
+ d.onclick=()=>{const y=story.offsetTop+(n?n*.15+.07:0)*(story.offsetHeight-innerHeight);lenis?lenis.scrollTo(y,{duration:1.6}):scrollTo({top:y,behavior:'smooth'})};
+ rail.appendChild(d);
+});
+/* video scrubbing: ease toward the target, never queue seeks */
+(function tick(){
+ current+=(target-current)*.14;
+ if(v.readyState>1&&!v.seeking){const t=current*v.duration;if(Math.abs(v.currentTime-t)>.02)v.currentTime=t}
+ requestAnimationFrame(tick);
+})();
+const ready=()=>media.classList.add('ready');
+v.readyState>1?ready():v.addEventListener('loadeddata',ready);
+/* iOS needs one play/pause before it will paint seeked frames */
+addEventListener('touchstart',()=>v.play().then(()=>v.pause()).catch(()=>{}),{once:true,passive:true});
+
+if(window.gsap&&window.ScrollTrigger){
+ gsap.registerPlugin(ScrollTrigger);
+ if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+ }
+ const state={p:0};
+ gsap.to(state,{p:1,ease:'none',onUpdate:()=>render(state.p),
+  scrollTrigger:{trigger:story,start:'top top',end:'bottom bottom',scrub:.5}});
+ addEventListener('resize',()=>render(state.p));
+}else{
+ addEventListener('scroll',()=>render(clamp(-story.getBoundingClientRect().top/(story.offsetHeight-innerHeight))),{passive:true});
+}
+render(0);
+</script>
+</body>
+</html>
